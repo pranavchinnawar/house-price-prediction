@@ -80,4 +80,19 @@ The final tuned model's test R² is 0.928, a small improvement over the default 
 **The app:** an estimate result.
 
 ![Estimate result](assets/screenshots/app_prediction.png)
-## TODO: Run locally
+## Run locally
+
+You need Python 3.11 or newer. These commands work in PowerShell on Windows.
+
+```powershell
+git clone https://github.com/pranavchinnawar/house-price-prediction.git
+cd house-price-prediction
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Then open the address Streamlit prints (usually http://localhost:8501).
+
+The app doesn't need the Kaggle data, because it uses the saved model and `models/template_row.csv`. To rerun the notebook, download `train.csv` from the Kaggle competition and place it in `data/raw/`.
