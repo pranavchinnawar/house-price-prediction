@@ -23,6 +23,12 @@ house-price-prediction/
 ```
 
 ## TODO: Dataset
+
+- **Source:** Kaggle, "House Prices – Advanced Regression Techniques" (Ames Housing data).
+- **Size:** 1,460 houses, 81 columns (79 usable features after removing `Id` and the target).
+- **Target:** `SalePrice`, the sale price in US dollars.
+- **Features:** location (`Neighborhood`), size (`GrLivArea`, `LotArea`, `TotalBsmtSF`), rooms (`BedroomAbvGr`, `FullBath`, `HalfBath`), quality and condition ratings (`OverallQual`, `OverallCond`), age (`YearBuilt`), and garage details.
+- **Limitation:** sales happened in 2006–2010 in one city, so the model predicts Ames prices from that period, not current market prices.
 ## TODO: ML workflow
 ## TODO: Model results
 ## TODO: Screenshots
