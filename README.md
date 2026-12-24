@@ -63,5 +63,21 @@ All models were trained on the same cleaned training data and scored on the same
 **Overfitting check:** the Decision Tree reached a train R² of 1.000 but only 0.775 on the test set, so it memorized the training data. Gradient Boosting had the smallest gap between training and test scores (0.971 vs 0.926), which is why it was chosen for tuning.
 
 The final tuned model's test R² is 0.928, a small improvement over the default settings. Its MAE and RMSE were not recorded during tuning.
-## TODO: Screenshots
+## Screenshots
+
+**Price distribution:** most sales fall between $100,000 and $200,000, with a long tail of expensive houses.
+
+![Distribution of sale prices](assets/screenshots/saleprice_distribution.png)
+
+**Living area vs. price:** price rises with living area, and the spread grows for larger houses. The two low-priced sales above 4,000 sq ft were removed from training.
+
+![Living area vs. sale price](assets/screenshots/living_area_vs_price.png)
+
+**The app:** the input form.
+
+![House Price Estimator form](assets/screenshots/app_home.png)
+
+**The app:** an estimate result.
+
+![Estimate result](assets/screenshots/app_prediction.png)
 ## TODO: Run locally
