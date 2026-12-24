@@ -22,7 +22,7 @@ house-price-prediction/
 └── PROGRESS.md             # log of completed steps
 ```
 
-## TODO: Dataset
+## Dataset
 
 - **Source:** Kaggle, "House Prices – Advanced Regression Techniques" (Ames Housing data).
 - **Size:** 1,460 houses, 81 columns (79 usable features after removing `Id` and the target).
