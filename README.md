@@ -42,6 +42,26 @@ house-price-prediction/
 9. **Saving.** The model, scaler, fill values, and column list are saved together in `models/house_price_model.joblib`, so the app applies the same steps as training.
 
 **A lesson from the project:** an encoding bug made the test features all zeros for categorical columns, and the test score dropped to 0.829. Comparing the features directly with the training features found the bug. After fixing it, the test score returned to 0.928.
-## TODO: Model results
+## Model results
+
+All models were trained on the same cleaned training data and scored on the same held-back test set (292 houses). Errors are in US dollars.
+
+| Model | Train R² | Test R² | MAE | MSE | RMSE |
+|---|---|---|---|---|---|
+| Linear Regression | 0.936 | 0.890 | $19,573 | 840,626,891 | $28,994 |
+| Decision Tree | 1.000 | 0.775 | $26,409 | 1,723,095,760 | $41,510 |
+| Random Forest | 0.984 | 0.896 | $17,469 | 800,867,280 | $28,300 |
+| Gradient Boosting (default settings) | 0.971 | 0.926 | $15,831 | 567,651,177 | $23,825 |
+| **Gradient Boosting (tuned, final model)** | – | **0.928** | – | – | – |
+
+**How to read these:**
+- **R²** is the share of price variation the model explains. 1.0 is perfect, and 0 means no better than guessing the average.
+- **MAE** is the average size of an error, in dollars. A MAE of $15,831 means a typical prediction is about $16,000 off.
+- **RMSE** is similar to MAE but penalizes large misses more. It is in dollars, so it's easy to compare with MAE.
+- **MSE** is RMSE squared, so it's in squared dollars and hard to interpret directly. It appears here for completeness.
+
+**Overfitting check:** the Decision Tree reached a train R² of 1.000 but only 0.775 on the test set, so it memorized the training data. Gradient Boosting had the smallest gap between training and test scores (0.971 vs 0.926), which is why it was chosen for tuning.
+
+The final tuned model's test R² is 0.928, a small improvement over the default settings. Its MAE and RMSE were not recorded during tuning.
 ## TODO: Screenshots
 ## TODO: Run locally
